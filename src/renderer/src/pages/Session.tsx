@@ -297,12 +297,12 @@ function EditSessionDialog({ stat, onClose }: { stat: SessionStat | null; onClos
             <Input id="edit-end" type="datetime-local" value={end} onChange={(e) => setEnd(e.target.value)} className="[color-scheme:dark]" />
           </div>
           <div>
-            <Label htmlFor="edit-bankroll">Bankroll ($)</Label>
-            <Input id="edit-bankroll" inputMode="decimal" value={bankroll} onChange={(e) => setBankroll(e.target.value)} className="font-mono" />
-          </div>
-          <div>
             <Label htmlFor="edit-hands">Hand counter</Label>
             <Input id="edit-hands" inputMode="numeric" value={hands} onChange={(e) => setHands(e.target.value)} className="font-mono" />
+          </div>
+          <div>
+            <Label htmlFor="edit-bankroll">Bankroll ($)</Label>
+            <Input id="edit-bankroll" inputMode="decimal" value={bankroll} onChange={(e) => setBankroll(e.target.value)} className="font-mono" />
           </div>
         </div>
         <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-[13px]">
