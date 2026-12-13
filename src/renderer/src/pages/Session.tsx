@@ -132,19 +132,6 @@ function ActiveSession({ session }: { session: SessionT }): React.JSX.Element {
       />
     </Card>
   )
-  const bankrollField = (
-    <div className="min-w-0">
-      <Label htmlFor="end-bankroll">Bankroll ($)</Label>
-      <Input
-        id="end-bankroll"
-        inputMode="decimal"
-        value={bankroll}
-        onChange={(e) => setBankroll(e.target.value)}
-        placeholder={totals.bankroll !== null && statsVisible ? `Last: ${totals.bankroll}` : 'e.g. 2450'}
-        className="font-mono"
-      />
-    </div>
-  )
   const handsField = (
     <div className="min-w-0">
       <Label htmlFor="end-hands">Hand counter</Label>
@@ -158,6 +145,19 @@ function ActiveSession({ session }: { session: SessionT }): React.JSX.Element {
       />
     </div>
   )
+  const bankrollField = (
+    <div className="min-w-0">
+      <Label htmlFor="end-bankroll">Bankroll ($)</Label>
+      <Input
+        id="end-bankroll"
+        inputMode="decimal"
+        value={bankroll}
+        onChange={(e) => setBankroll(e.target.value)}
+        placeholder={totals.bankroll !== null && statsVisible ? `Last: ${totals.bankroll}` : 'e.g. 2450'}
+        className="font-mono"
+      />
+    </div>
+  )
 
   // Compact window: notes fill the space with the end-of-session fields below; the timer is in the tab strip.
   if (compact) {
@@ -166,8 +166,8 @@ function ActiveSession({ session }: { session: SessionT }): React.JSX.Element {
         {notesCard}
         <Card className="p-3">
           <div className="grid grid-cols-2 gap-2">
-            {bankrollField}
             {handsField}
+            {bankrollField}
           </div>
           <div className="mt-3 flex gap-2">
             <Button variant="ghost" className="px-2.5" onClick={() => void cancel()}>
@@ -211,8 +211,8 @@ function ActiveSession({ session }: { session: SessionT }): React.JSX.Element {
           <Card className="p-5">
             <h3 className="mb-4 text-[13px] font-medium">End session</h3>
             <div className="space-y-3.5">
-              {bankrollField}
               {handsField}
+              {bankrollField}
             </div>
             <p className="mt-3 text-[11.5px] leading-relaxed text-subtle">Both optional. The end time is recorded automatically.</p>
             <Button className="mt-4 w-full" onClick={() => void end()}>
